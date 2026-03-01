@@ -1,3 +1,21 @@
-# Project 1
+# Project 2
 
-ENGO 551
+This project is an extension of the Book Review web application developed in Lab 1. The purpose of this lab was to enhance the original application by adding review functionality, integrating external APIs, and creating a JSON API endpoint. The application allows users to register, log in, search for books, view detailed book information, submit reviews with ratings, and retrieve book data programmatically through an API route. The application is built using Python, Flask, PostgreSQL, and external APIs from Google.
+
+The web application uses Flask as the backend framework and PostgreSQL as the database. SQLAlchemy is used strictly for executing raw SQL queries, as required by the lab instructions. The project includes user authentication with session management, allowing users to securely register, log in, and log out. Passwords and usernames are stored in the database, and session variables are used to control access to protected routes such as the search page and book detail page.
+
+The search functionality allows users to search for books by ISBN, title, or author. The application performs a case-insensitive search using SQL ILIKE and limits results to 50 entries. When a user clicks on a book from the search results, they are taken to a detailed book page. This page displays the book’s title, author, publication year, and ISBN from the local database. It also displays the number of local reviews and the average local rating calculated from the reviews table.
+
+The application integrates the Google Books API to retrieve additional book information, including the average rating from Google, ratings count, publication date, ISBN_10, ISBN_13, and the book description. If any of these values are not available from the Google Books API, the application correctly returns null in the JSON API response as required by the assignment specifications.
+
+In addition to retrieving book descriptions from Google Books, the application integrates the Google Gemini API to generate a summary of the book description in fewer than 50 words. If the Gemini API quota is exceeded or the request fails, the application automatically generates a fallback summary using the first portion of the description text to ensure the page remains functional. This ensures that the book page always displays a summary when a description is available.
+
+Users are able to submit reviews for any book. Each review includes a rating from 1 to 5 and a written comment. Multiple reviews are allowed for the same book. Reviews are stored in the database and displayed in reverse chronological order on the book page. The average rating and review count are dynamically calculated using SQL aggregate functions.
+
+The application also provides a JSON API endpoint at /api/<isbn>. When a valid ISBN from the local database is requested, the endpoint returns a JSON object containing the book’s title, author, published date, ISBN_10, ISBN_13, review count, average rating from Google, description, and summarized description. If the ISBN is not found in the local database, the endpoint returns a 404 error. All database queries in this endpoint use raw SQL, and any missing external API values are returned as null, ensuring compliance with the lab requirements.
+
+The project structure includes application.py as the main Flask application file, import.py for loading book data into PostgreSQL, a templates folder containing all HTML templates, and a static folder containing CSS styling. The requirements.txt file lists all required Python dependencies, including Flask, Flask-Session, psycopg2-binary, SQLAlchemy, and requests. API keys are not stored in the code and must be set as environment variables before running the application.
+
+To run the application, the user must install the required packages, set the necessary environment variables for the database connection and API keys, and execute flask run. The application runs locally at http://127.0.0.1:5000.
+
+All required Lab 2 features have been successfully implemented, including review submission, Google Books API integration, Gemini API summarization, JSON API access, raw SQL usage, and proper error handling. The project meets all assignment specifications.

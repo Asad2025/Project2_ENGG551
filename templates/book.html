@@ -3,12 +3,64 @@
 
 {% block content %}
   <h2>{{ book.title }}</h2>
-  <p class="subtitle">Book details</p>
+  <p class="subtitle">{{ book.author }} • {{ book.year }} • ISBN: {{ book.isbn }}</p>
 
   <div class="card">
-    <p><b>Author:</b> {{ book.author }}</p>
-    <p><b>Year:</b> {{ book.year }}</p>
-    <p><b>ISBN:</b> {{ book.isbn }}</p>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+    <h3>Ratings</h3>
+    <p class="small">
+      <b>Local:</b> {{ local_review_count }} reviews • Average: {{ local_avg_rating or "N/A" }}<br>
+      <b>Google:</b> Average: {{ google_averageRating or "N/A" }} • Ratings count: {{ google_ratingsCount or "N/A" }}
+    </p>
+
+    <div class="hr"></div>
+
+    <h3>Book info (Google)</h3>
+    <p class="small">
+      <b>Published:</b> {{ publishedDate or "N/A" }}<br>
+      <b>ISBN_10:</b> {{ isbn10 or "N/A" }}<br>
+      <b>ISBN_13:</b> {{ isbn13 or "N/A" }}
+    </p>
+
+    <div class="hr"></div>
+
+    <h3>Gemini summary (under 50 words)</h3>
+    <p class="small">{{ summarizedDescription or "N/A" }}</p>
+
+    <div class="hr"></div>
+
+    <h3>Leave a review</h3>
+    <form method="post" class="form">
+      <div>
+        <label for="rating">Rating (1–5)</label>
+        <input id="rating" name="rating" placeholder="e.g. 5" required>
+      </div>
+
+      <div>
+        <label for="review_text">Review</label>
+        <input id="review_text" name="review_text" placeholder="Write your opinion..." required>
+      </div>
+
+      <button class="btn" type="submit">Submit Review</button>
+    </form>
+
+    <div class="hr"></div>
+
+    <h3>Reviews</h3>
+    {% if reviews and reviews|length > 0 %}
+      <div class="results">
+        {% for r in reviews %}
+          <div class="result">
+            <b>{{ r.username }}</b> • Rating: {{ r.rating }}
+            <div class="meta">{{ r.created_at }}</div>
+            <div>{{ r.review_text }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="small">No reviews yet.</p>
+    {% endif %}
 
     <div class="hr"></div>
     <a class="btn btn-secondary" href="{{ url_for('search') }}">← Back to Search</a>
